@@ -1,9 +1,14 @@
+
 import '@/styles/globals.css';
+import '@/styles/portfolio-loader.css';
+
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Analytics } from '@vercel/analytics/next';
 import type { Metadata } from 'next';
 import Script from 'next/script';
+
 import RootLayoutInternel from '@/components/layouts/root-layout';
+import PortfolioLoader from '@/components/portfolio-loader';
 import { fonts } from '@/lib/fonts';
 import { cn } from '@/lib/utils';
 import Providers from '@/components/providers';
@@ -67,15 +72,22 @@ export default function RootLayout({
           type='image/x-icon'
         />
       </head>
+
       <body>
         <Script
           id='theme-bootstrap'
           src='/theme-bootstrap.js'
           strategy='beforeInteractive'
         />
+
         <Providers>
-          <RootLayoutInternel>{children}</RootLayoutInternel>
+          <RootLayoutInternel>
+            {children}
+          </RootLayoutInternel>
+
+          <PortfolioLoader />
         </Providers>
+
         <SpeedInsights />
         <Analytics />
       </body>

@@ -1,0 +1,179 @@
+
+.container {
+  width: 100%;
+  min-height: 60vh;
+  padding: 40px 20px;
+}
+
+.content {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #171719;
+  border: 1px solid rgb(255 255 255 / 3%);
+  border-radius: 8px;
+}
+
+.shimmer::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    105deg,
+    transparent 25%,
+    rgb(255 255 255 / 3.5%) 45%,
+    rgb(255 255 255 / 6%) 50%,
+    rgb(255 255 255 / 3.5%) 55%,
+    transparent 75%
+  );
+  background-size: 250% 100%;
+  content: '';
+  animation: skeleton-shimmer 2.4s ease-in-out infinite;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 38px;
+}
+
+.eyebrow {
+  width: 90px;
+  height: 9px;
+  border-radius: 20px;
+}
+
+.title {
+  width: min(380px, 80%);
+  height: 34px;
+  border-radius: 7px;
+}
+
+.description {
+  width: min(480px, 90%);
+  height: 12px;
+  border-radius: 20px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 28px;
+}
+
+.heroImage {
+  width: 100%;
+  height: 210px;
+  border-radius: 14px;
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lineLong {
+  width: 95%;
+  height: 14px;
+}
+
+.lineMedium {
+  width: 75%;
+  height: 14px;
+}
+
+.lineShort {
+  width: 55%;
+  height: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid rgb(255 255 255 / 5%);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 1.5%);
+}
+
+.cardTitle {
+  width: 55%;
+  height: 17px;
+}
+
+.cardLine {
+  width: 100%;
+  height: 10px;
+}
+
+.cardLineShort {
+  width: 70%;
+  height: 10px;
+}
+
+.cardButton {
+  width: 112px;
+  height: 34px;
+  margin-top: 8px;
+  border-radius: 7px;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: -150% 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    min-height: 55vh;
+    padding: 28px 18px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .heroImage {
+    height: 150px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer::after {
+    animation: none;
+    opacity: 0;
+  }
+}
