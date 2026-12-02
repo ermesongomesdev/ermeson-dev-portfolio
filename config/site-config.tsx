@@ -21,10 +21,10 @@ export const SITE_CONFIG = {
   },
 
   SITE_INFO: {
-    title: 'Ermeson Dev • Portfólio de Desenvolvedor',
+    title: 'Ermeson Dev • Desenvolvedor Full Stack',
     description:
       'Portfólio de Ermeson Dev — Desenvolvedor Full Stack especializado na criação de aplicações web modernas, rápidas e funcionais com React, Next.js e tecnologias atuais.',
-    url: process.env.SITE_URL || 'https://dark-portfolio-site.vercel.app',
+    url: process.env.SITE_URL || 'https://portfolio-ermeson-dev.netlify.app/',
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
@@ -262,7 +262,7 @@ export const TESTINOMIALS = [
     name: 'Rogerio Ranakoski',
     description:
       'Você transformou meu site antigo em uma experiência moderna, organizada e muito mais agradável de usar.',
-    location: 'Rogerio Ranakoski, Espanha.',
+    location: 'Paraná, Brasil.',
   },
   {
     id: 5,

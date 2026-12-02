@@ -2,12 +2,14 @@
 'use client';
 
 import { Calendar1, Mail } from 'lucide-react';
+import { getCalApi } from '@calcom/embed-react';
 import { motion } from 'motion/react';
 
 import SectionHeading from '@/components/section-heading';
 import { ICONS } from '@/components/icons';
 import ContactForm from './contact-form';
 import Button from '@/components/ui/button';
+import { SITE_CONFIG } from '@/config/site-config';
 
 const openGmailCompose = () => {
   const params = new URLSearchParams({
@@ -23,6 +25,29 @@ const openGmailCompose = () => {
     '_blank',
     'noopener,noreferrer'
   );
+};
+
+// Abre o calendário do Cal.com dentro do próprio portfólio.
+const openCalBooking = async () => {
+  const { calUsername, namespace, defaultLayout } = SITE_CONFIG.booking;
+
+  try {
+    const cal = await getCalApi({ namespace });
+
+    cal('ui', {
+      hideEventTypeDetails: false,
+      layout: defaultLayout,
+    });
+
+    cal('modal', {
+      calLink: `${calUsername}/${namespace}`,
+      config: {
+        layout: defaultLayout,
+      },
+    });
+  } catch (error) {
+    console.error('Erro ao abrir o calendário:', error);
+  }
 };
 
 const contactButtonClass =
@@ -95,6 +120,7 @@ export default function ContactSection() {
                 />
               }
               title='Agendar conversa'
+              onClick={openCalBooking}
             />
           </motion.div>
 
