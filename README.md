@@ -87,8 +87,8 @@ Mais do que reunir informações, o objetivo é demonstrar como penso e desenvol
 ### 1. Clone o projeto
 
 ```bash
-git clone https://github.com/ermesongomesdev/ermeson-dev-portfolio.git
-cd ermeson-dev-portfolio
+git clone https://github.com/seu/repositorio.git
+cd seu-repositorio
 ```
 
 ### 2. Instale as dependências
@@ -155,8 +155,8 @@ Os documentos utilizados pelo visualizador ficam em `public/documentos/`:
 ```text
 public/
 └── documentos/
-    ├── curriculo-ermeson-gomes.pdf
-    └── curriculo-ermeson-gomes.docx
+    ├── seu-curriculo.pdf
+    └── seu-curriculo.docx
 ```
 
 Mantenha esses nomes caso os caminhos utilizados pelo componente de currículo permaneçam os mesmos.
