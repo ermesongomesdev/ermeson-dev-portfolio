@@ -1,0 +1,232 @@
+/* ERMESON DEV — loader minimalista, sem fundos artificiais ou efeitos pesados. */
+.portfolio-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  place-items: center;
+  color: #f5f5f5;
+  background: #050505;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 320ms ease,
+    visibility 320ms ease;
+}
+
+.portfolio-loader--leaving {
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.portfolio-loader__frame {
+  display: flex;
+  width: min(calc(100% - 72px), 900px);
+  min-height: 100vh;
+  min-height: 100svh;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(26px, 4.5vh, 48px) 0 clamp(30px, 5vh, 54px);
+}
+
+.portfolio-loader__top {
+  display: flex;
+  align-items: center;
+  animation: portfolio-loader-enter 520ms ease-out both;
+}
+
+.portfolio-loader__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #f5f5f5;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.17em;
+}
+
+.portfolio-loader__brand-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #20c56a;
+}
+
+.portfolio-loader__main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 4vw, 44px);
+  padding: 54px 0;
+}
+
+.portfolio-loader__photo {
+  display: block;
+  width: clamp(86px, 11vw, 112px);
+  height: clamp(86px, 11vw, 112px);
+  flex: 0 0 auto;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 16px;
+  object-fit: cover;
+  object-position: 50% 42%;
+  animation: portfolio-loader-photo-in 650ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.portfolio-loader__intro {
+  animation: portfolio-loader-enter 620ms 90ms ease-out both;
+}
+
+.portfolio-loader__title {
+  margin: 0;
+  color: #f5f5f5;
+  font-size: clamp(34px, 6.2vw, 66px);
+  font-weight: 650;
+  letter-spacing: -0.065em;
+  line-height: 0.98;
+}
+
+.portfolio-loader__title span {
+  color: #a7a7a7;
+  font-weight: 500;
+}
+
+.portfolio-loader__subtitle {
+  margin: 15px 0 0;
+  color: #929292;
+  font-size: clamp(13px, 1.6vw, 16px);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.portfolio-loader__bottom {
+  animation: portfolio-loader-enter 620ms 160ms ease-out both;
+}
+
+.portfolio-loader__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 13px;
+  color: #a0a0a0;
+  font-size: 12px;
+  font-weight: 450;
+}
+
+.portfolio-loader__percentage {
+  color: #f5f5f5;
+  font-size: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.portfolio-loader__progress {
+  height: 2px;
+  overflow: hidden;
+  background: #292929;
+}
+
+.portfolio-loader__progress span {
+  display: block;
+  height: 100%;
+  background: #f5f5f5;
+  transition: width 90ms linear;
+  will-change: width;
+}
+
+@keyframes portfolio-loader-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes portfolio-loader-photo-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-8px, 0, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .portfolio-loader__frame {
+    width: calc(100% - 44px);
+    padding-top: 28px;
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+  }
+
+  .portfolio-loader__brand {
+    font-size: 11px;
+  }
+
+  .portfolio-loader__main {
+    flex-direction: column;
+    gap: 22px;
+    padding: 34px 0;
+    text-align: center;
+  }
+
+  .portfolio-loader__photo {
+    width: 88px;
+    height: 88px;
+    border-radius: 14px;
+  }
+
+  .portfolio-loader__title {
+    font-size: clamp(36px, 10vw, 48px);
+    line-height: 1.02;
+  }
+
+  .portfolio-loader__subtitle {
+    margin-top: 11px;
+  }
+
+  .portfolio-loader__status {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-loader *,
+  .portfolio-loader::before,
+  .portfolio-loader::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Mantém o efeito de pixels da foto principal do portfólio. */
+.profile-image-pixel {
+  opacity: 1;
+  animation: profile-image-pixel-out 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--pixel-index, 0) * 9ms);
+  will-change: opacity, transform;
+}
+
+@keyframes profile-image-pixel-out {
+  to {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-image-pixel {
+    animation: none !important;
+    opacity: 0;
+  }
+}

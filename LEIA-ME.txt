@@ -1,0 +1,55 @@
+ATUALIZAÇÃO — TECNOLOGIAS E SERVIÇOS | ERMESON DEV
+
+Esta atualização altera apenas a seção de tecnologias e as listas de serviços.
+A seção de experiência e o arquivo config/site-config.tsx NÃO são substituídos.
+
+O QUE MUDA
+
+1) Tecnologias que uso
+- O título passa a ser "Tecnologias que uso".
+- As tecnologias são separadas em quatro grupos:
+  • Programação: 42 itens
+  • Design: 8 itens
+  • Motion: 8 itens
+  • Ferramentas: 5 itens
+- Cada card mostra o nome da tecnologia e sua logo.
+- As logos foram preparadas em PNG com transparência, sem o fundo externo.
+- As imagens são locais e carregadas sob demanda (lazy loading).
+
+2) Serviços
+Foram acrescentados dois serviços:
+- Lojas virtuais e e-commerce
+- Integração de APIs e automações
+
+Os dois aparecem na lista de serviços da página inicial e na página /services.
+Na página detalhada, o valor aparece como "Sob consulta" e as métricas são ocultadas,
+para não inventar preços, quantidade de trabalhos ou horas de experiência.
+
+INSTALAÇÃO
+
+1. Faça uma cópia de segurança dos arquivos listados abaixo.
+2. Extraia este ZIP diretamente na raiz do projeto (ex.: D:\portfolio-main).
+3. Permita que o Windows mescle as pastas e substitua os arquivos solicitados.
+
+ARQUIVOS ATUALIZADOS
+- components/stack-lists.tsx
+- components/stack-section.tsx
+- components/service-item-lists.tsx
+- app/(pages)/services/_components/services-client.tsx
+
+ARQUIVOS NOVOS
+- config/technology-config.ts
+- config/services-additions.tsx
+- public/images/technologies/*.png (63 logos)
+
+IMPORTANTE
+- Não substitui config/site-config.tsx, components/icons.tsx, arquivos da seção de
+  experiência, globals.css, loader ou favicon.
+- Não requer instalação de dependências.
+- As logos já estão incluídas no pacote.
+- Depois de extrair, reinicie o Next.js para conferir a seção atualizada.
+
+VALIDAÇÃO
+- Sintaxe TS/TSX verificada nos seis arquivos de código.
+- As 63 imagens foram verificadas como PNG RGBA com transparência.
+- O build completo do Next.js não foi executado nesta etapa.

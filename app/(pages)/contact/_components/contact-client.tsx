@@ -1,0 +1,107 @@
+
+'use client';
+
+import { Calendar1, Mail } from 'lucide-react';
+import { motion } from 'motion/react';
+
+import SectionHeading from '@/components/section-heading';
+import { ICONS } from '@/components/icons';
+import ContactForm from './contact-form';
+import Button from '@/components/ui/button';
+
+const openGmailCompose = () => {
+  const params = new URLSearchParams({
+    view: 'cm',
+    fs: '1',
+    to: 'ermesoncgomes.dev@gmail.com',
+    su: 'Contato pelo portfólio Ermeson Dev',
+    body: 'Olá, Ermeson! Gostaria de entrar em contato pelo seu portfólio.',
+  });
+
+  window.open(
+    `https://mail.google.com/mail/?${params.toString()}`,
+    '_blank',
+    'noopener,noreferrer'
+  );
+};
+
+const contactButtonClass =
+  'contact-reflect-button group !relative !isolate !overflow-hidden w-full min-[420px]:w-max !whitespace-nowrap [&_p]:!whitespace-nowrap !rounded-xl !border !border-white/15 !bg-[#171719] !text-white !shadow-[0_5px_18px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.10)] transition-all duration-300 ease-out hover:!bg-[#29292c] hover:!border-white/30 hover:!shadow-[0_12px_28px_rgba(0,0,0,0.35)] active:!scale-[0.98] [&_p]:!text-white [&_p]:!opacity-100 [&_svg]:!text-white [&_svg]:!opacity-100 [&_div]:!opacity-100';
+
+export default function ContactSection() {
+  return (
+    <div className='space-y-10'>
+      <SectionHeading
+        title='Vamos conversar?'
+        description='Entre em contato. Vamos criar algo incrível juntos!'
+        icon={
+          <ICONS.email
+            width={30}
+            height={30}
+          />
+        }
+      >
+        <div className='relative flex h-min w-full flex-none flex-wrap items-start justify-start gap-3 p-0 sm:gap-4'>
+
+          {/* BOTÃO ENVIAR E-MAIL */}
+          <motion.div
+            className='w-full min-[420px]:w-auto'
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            whileHover={{ y: -4 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{
+              duration: 0.3,
+              delay: 0.2,
+              stiffness: 200,
+              type: 'spring',
+            }}
+          >
+            <Button
+              position='left'
+              className={contactButtonClass}
+              icon={
+                <Mail
+                  size={18}
+                  className='text-white'
+                />
+              }
+              title='Enviar e-mail'
+              onClick={openGmailCompose}
+            />
+          </motion.div>
+
+          {/* BOTÃO AGENDAR CONVERSA */}
+          <motion.div
+            className='w-full min-[420px]:w-auto'
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            whileHover={{ y: -4 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{
+              duration: 0.3,
+              delay: 0.3,
+              stiffness: 200,
+              type: 'spring',
+            }}
+          >
+            <Button
+              position='left'
+              className={contactButtonClass}
+              icon={
+                <Calendar1
+                  size={18}
+                  className='text-white'
+                />
+              }
+              title='Agendar conversa'
+            />
+          </motion.div>
+
+        </div>
+      </SectionHeading>
+
+      <ContactForm />
+    </div>
+  );
+}

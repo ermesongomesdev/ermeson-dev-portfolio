@@ -1,0 +1,1616 @@
+@import 'tailwindcss';
+@custom-variant dark (&:is(.dark *));
+
+
+:root  {
+  --white: rgb(255 255 255);
+  --black: rgb(0, 0, 0);
+  --darkest-gray: rgb(239 243 255);
+  --very-dark-gray: #dde5ff47;
+  --dark-gray-1: #d5ddff5c;
+  --dark-gray-2: #ccd6ff57;
+  --almost-black: #fbfbff6b;
+  --dark-gray-3: #b0b7e73b;
+  /* --dark-gray-4: #babad4e6; */
+  --dark-gray-4: #f3f6ff;
+  --border-color: rgb(213 213 213);
+  --dark-gray-6: rgb(205 205 208);
+  --dark-gray-7: rgb(190, 190, 210);
+  --dark-gray-8: rgb(55, 55, 57);
+  --medium-dark-gray: rgb(62, 62, 65);
+  --medium-gray: #6b6d8396;
+  --light-gray-1: rgb(161 172 205);
+  --light-gray-2: rgb(134 137 165);
+  --light-gray-3: rgb(90 94 150);
+  --light-gray-4: rgb(57 60 80);
+  --very-light-gray: rgb(25 35 51);
+  --near-white: rgb(242, 242, 242);
+  --image-bg: #dde6ff6e;
+  --font-Space_Grotesk: 'Space Grotesk', serif;
+  --font-IBM_Plex_Mono: 'IBM Plex Mono', monospace;
+
+  a[aria-label='Go to homepage'] {
+    background: #eff3ff;
+    border: 1px solid #d0d5e3db;
+  }
+}
+.dark {
+    --white: rgb(255, 255, 255);
+  --black: rgb(0, 0, 0);
+  --darkest-gray: rgb(5, 5, 5);
+  --very-dark-gray: rgb(10, 10, 11);
+  --dark-gray-1: rgb(15, 15, 16);
+  --dark-gray-2: rgb(15, 15, 16);
+  --almost-black: rgb(18, 18, 18);
+  --dark-gray-3: rgb(20, 20, 21);
+  --dark-gray-4: rgb(25, 25, 26);
+  --border-color: rgb(32, 32, 33);
+  --dark-gray-6: rgb(40, 40, 42);
+  --dark-gray-7: rgb(45, 45, 47);
+  --dark-gray-8: rgb(55, 55, 57);
+  --medium-dark-gray: rgb(62, 62, 65);
+  --medium-gray: rgb(102, 102, 102);
+  --light-gray-1: rgb(117, 117, 117);
+  --light-gray-2: rgb(153, 153, 153);
+  --light-gray-3: rgb(204, 204, 204);
+  --light-gray-4: rgb(217, 217, 217);
+  --very-light-gray: rgb(230, 230, 230);
+  --near-white: rgb(242, 242, 242);
+  --almost-white: rgb(252, 252, 252);
+  --image-bg: #0e0e0e;
+
+  --font-Space_Grotesk: 'Space Grotesk', serif;
+  --font-IBM_Plex_Mono: 'IBM Plex Mono', monospace;
+  }
+
+@theme inline {
+  --color-white: var(--white);
+  --color-black: var(--black);
+  --color-darkest-gray: var(--darkest-gray);
+  --color-very-dark-gray: var(--very-dark-gray);
+  --color-dark-gray-1: var(--dark-gray-1);
+  --color-dark-gray-2: var(--dark-gray-2);
+  --color-almost-black: var(--almost-black);
+  --color-dark-gray-3: var(--dark-gray-3);
+  --color-dark-gray-4: var(--dark-gray-4);
+  --color-border-color: var(--border-color);
+  --color-dark-gray-6: var(--dark-gray-6);
+  --color-dark-gray-7: var(--dark-gray-7);
+  --color-dark-gray-8: var(--dark-gray-8);
+  --color-medium-dark-gray: var(--medium-dark-gray);
+  --color-medium-gray: var(--medium-gray);
+  --color-light-gray-1: var(--light-gray-1);
+  --color-light-gray-2: var(--light-gray-2);
+  --color-light-gray-3: var(--light-gray-3);
+  --color-light-gray-4: var(--light-gray-4);
+  --color-very-light-gray: var(--very-light-gray);
+  --color-near-white: var(--near-white);
+  --color-image-bg: var(--image-bg);
+
+  --font-Space_Grotesk: var(--font-Space_Grotesk);
+  --font-IBM_Plex_Mono: var(--font-IBM_Plex_Mono);
+}
+
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    @apply border-border-color;
+  }
+
+  body {
+    @apply bg-darkest-gray relative text-very-light-gray;
+  }
+  button {
+    @apply not-disabled:cursor-pointer;
+  }
+  
+  .custom-padding {
+    padding: calc(max(0, 10) * 1px);
+  }
+  .flexFlow {
+    flex-flow: column;
+  }
+}
+
+@layer components  {
+  .input-box {
+    @apply placeholder:text-light-gray-1 text-very-light-gray bg-dark-gray-2 focus-visible:border-dark-gray-6 w-full appearance-none rounded-lg border border-dark-gray-3 p-4 text-base leading-[1.4em] font-medium transition-all duration-300 outline-none;
+  }
+  .select-none {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+}
+
+@utility screen-line-after {
+    @apply before:bg-dark-gray-4 relative before:border before:border-dashed after:absolute after:bottom-0 after:left-[-100vw] after:-z-1 after:h-px after:w-[200vw];
+}
+@utility  screen-line-before {
+    @apply before:border-dark-gray-4 relative before:absolute before:top-0 before:left-[-100vw] before:-z-1 before:h-px before:w-[200vw] before:border;
+  }
+
+* {
+  font-family: var(--font-Space_Grotesk);
+}
+html {
+  scroll-behavior: smooth !important;
+}
+
+.waveHand {
+  animation: wave-animation 2.5s ease-in-out infinite;
+  transform-origin: 70% 70%;
+  display: inline-block;
+}
+
+
+
+/* ==========================================================
+   ERMESON DEV — SCROLLBAR PERSONALIZADA
+   White: indicador escuro | Black: indicador cinza-claro
+========================================================== */
+:root {
+  --scrollbar-thumb: #171717;
+  --scrollbar-thumb-hover: #4a4a4a;
+  --scrollbar-track: transparent;
+}
+
+.dark {
+  --scrollbar-thumb: #555558;
+  --scrollbar-thumb-hover: #85858a;
+  --scrollbar-track: transparent;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  min-height: 44px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--scrollbar-thumb), color-mix(in srgb, var(--scrollbar-thumb) 78%, transparent));
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+
+@keyframes wave-animation {
+  0% {
+    transform: rotate(0deg);
+  }
+  10% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(14deg);
+  }
+  30% {
+    transform: rotate(-10deg);
+  }
+  40% {
+    transform: rotate(12deg);
+  }
+  50% {
+    transform: rotate(-8deg);
+  }
+  60% {
+    transform: rotate(6deg);
+  }
+  70% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* ERMESON DEV — BOTÕES DE AÇÃO: HOVER + CONTRASTE NOS TEMAS */
+
+.portfolio-action-button-group > button {
+  opacity: 1 !important;
+  color: #ffffff !important;
+  transform: translateY(0);
+  transition:
+    transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease !important;
+}
+
+.portfolio-action-button-group > button * {
+  opacity: 1 !important;
+}
+
+.portfolio-action-button-group > button p,
+.portfolio-action-button-group > button span,
+.portfolio-action-button-group > button svg {
+  color: inherit !important;
+}
+
+/* Tema escuro */
+html.dark .portfolio-action-button-group > button {
+  background: #191919 !important;
+  border: 1px solid #353535 !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Tema claro */
+html:not(.dark) .portfolio-action-button-group > button {
+  background: #f2f2f2 !important;
+  border: 1px solid #dedede !important;
+  color: #181818 !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+@media (hover: hover) {
+  html.dark .portfolio-action-button-group > button:hover {
+    transform: translateY(-4px) !important;
+    background: #242424 !important;
+    border-color: #555555 !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  }
+
+  html:not(.dark) .portfolio-action-button-group > button:hover {
+    transform: translateY(-4px) !important;
+    background: #ffffff !important;
+    border-color: #bdbdbd !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.portfolio-action-button-group > button:active {
+  transform: translateY(-1px) scale(0.98) !important;
+}
+
+.portfolio-action-button-group > button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-action-button-group > button {
+    transition: none !important;
+  }
+}
+
+
+/* LIGHT MODE — CONTRASTE PREMIUM */
+
+html:not(.dark) .portfolio-action-button-group > button {
+  background: #171719 !important;
+  border: 1px solid rgba(0, 0, 0, 0.75) !important;
+  color: #ffffff !important;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 5px 18px rgba(15, 23, 42, 0.22) !important;
+
+  opacity: 1 !important;
+}
+
+html:not(.dark) .portfolio-action-button-group > button * {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* HOVER */
+@media (hover: hover) {
+  html:not(.dark) .portfolio-action-button-group > button:hover {
+    background: #29292c !important;
+    border-color: rgba(0, 0, 0, 0.9) !important;
+
+    transform: translateY(-4px) !important;
+
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 12px 26px rgba(15, 23, 42, 0.28) !important;
+  }
+}
+
+/* CLICK */
+html:not(.dark) .portfolio-action-button-group > button:active {
+  transform: translateY(-1px) scale(0.98) !important;
+}
+
+
+/* BOTÃO VER TODOS OS PROJETOS */
+
+.portfolio-action-button {
+  background: #171719 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 5px 18px rgba(0, 0, 0, 0.20);
+
+  transform: translateY(0);
+
+  transition:
+    transform 250ms ease,
+    background 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease !important;
+}
+
+.portfolio-action-button * {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+@media (hover: hover) {
+  .portfolio-action-button:hover {
+    background: #29292c !important;
+    border-color: rgba(255, 255, 255, 0.32) !important;
+    transform: translateY(-4px) !important;
+
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 12px 25px rgba(0, 0, 0, 0.30) !important;
+  }
+}
+
+.portfolio-action-button:active {
+  transform: translateY(-1px) scale(0.98) !important;
+}
+
+
+/* =====================================
+   ERMESON DEV — PREMIUM TESTIMONIAL CARDS
+===================================== */
+
+.testimonial-card {
+  position: relative;
+  isolation: isolate;
+
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.06);
+
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    background-color 300ms ease;
+}
+
+/* Reflexo sutil no cartão */
+.testimonial-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.09),
+    transparent 35%,
+    transparent 70%,
+    rgba(255,255,255,0.025)
+  );
+
+  opacity: 0.45;
+  transition: opacity 300ms ease;
+}
+
+/* Reflexo luminoso que atravessa o card ao passar o mouse */
+.testimonial-card::after {
+  content: '';
+  position: absolute;
+  top: -70%;
+  left: -55%;
+  z-index: 0;
+  width: 38%;
+  height: 240%;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-150%) rotate(22deg);
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.04) 24%,
+    rgba(255, 255, 255, 0.48) 50%,
+    rgba(255, 255, 255, 0.08) 76%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+}
+
+html.dark .testimonial-card::after {
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 24%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(255, 255, 255, 0.07) 76%,
+    transparent 100%
+  );
+}
+
+@keyframes testimonial-card-sheen {
+  0% {
+    opacity: 0;
+    transform: translateX(-150%) rotate(22deg);
+  }
+  14% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(470%) rotate(22deg);
+  }
+}
+
+@media (hover: hover) {
+  .testimonial-card:hover::after {
+    animation: testimonial-card-sheen 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+
+/* Mantém o conteúdo acima do reflexo */
+.testimonial-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* TEMA ESCURO */
+html.dark .testimonial-card {
+  box-shadow: 0 5px 20px rgba(0,0,0,0.16);
+}
+
+@media (hover: hover) {
+  html.dark .testimonial-card:hover {
+    border-color: rgba(255,255,255,0.24) !important;
+    box-shadow:
+      0 16px 35px rgba(0,0,0,0.35),
+      0 0 20px rgba(255,255,255,0.025);
+  }
+}
+
+/* TEMA CLARO */
+html:not(.dark) .testimonial-card {
+  box-shadow: 0 4px 16px rgba(40,60,110,0.07);
+}
+
+@media (hover: hover) {
+  html:not(.dark) .testimonial-card:hover {
+    border-color: rgba(80,100,160,0.28) !important;
+    box-shadow:
+      0 16px 35px rgba(40,60,110,0.13),
+      0 0 0 1px rgba(80,100,160,0.04);
+  }
+}
+
+/* Brilho ao passar o mouse */
+@media (hover: hover) {
+  .testimonial-card:hover::before {
+    opacity: 0.9;
+  }
+}
+
+/* Acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-card {
+    transition: none;
+  }
+
+  .testimonial-card::after {
+    animation: none !important;
+  }
+}
+
+
+/* ==========================================
+   ERMESON DEV — SERVICES PREMIUM INTERACTION
+========================================== */
+
+.service-plan-card {
+  position: relative;
+  transform: translateY(0) scale(1);
+  will-change: transform;
+
+  transition:
+    transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    background-color 300ms ease !important;
+}
+
+/* DARK MODE */
+html.dark .service-plan-card {
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+}
+
+@media (hover: hover) {
+  html.dark .service-plan-card:hover {
+    transform: translateY(-6px) scale(1.008);
+    border-color: rgba(255, 255, 255, 0.24) !important;
+
+    box-shadow:
+      0 16px 35px rgba(0, 0, 0, 0.38),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+}
+
+/* LIGHT MODE */
+html:not(.dark) .service-plan-card {
+  box-shadow: 0 5px 18px rgba(30, 41, 59, 0.07);
+}
+
+@media (hover: hover) {
+  html:not(.dark) .service-plan-card:hover {
+    transform: translateY(-6px) scale(1.008);
+    border-color: rgba(60, 80, 130, 0.28) !important;
+
+    box-shadow:
+      0 16px 35px rgba(30, 41, 59, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+}
+
+/* DESTAQUE DO ÍCONE */
+.service-plan-icon {
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease;
+}
+
+@media (hover: hover) {
+  .service-plan-card:hover .service-plan-icon {
+    transform: scale(1.08);
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+}
+
+/* BOTÃO DE AGENDAMENTO */
+.service-plan-schedule button {
+  transform: translateY(0);
+  opacity: 1 !important;
+
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    filter 250ms ease !important;
+}
+
+@media (hover: hover) {
+  .service-plan-schedule button:hover {
+    transform: translateY(-4px) !important;
+    filter: brightness(1.2);
+
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2) !important;
+  }
+}
+
+.service-plan-schedule button:active {
+  transform: translateY(-1px) scale(0.98) !important;
+}
+
+/* ACESSIBILIDADE */
+@media (prefers-reduced-motion: reduce) {
+  .service-plan-card,
+  .service-plan-icon,
+  .service-plan-schedule button {
+    transition: none !important;
+  }
+}
+
+
+/* =====================================
+   CONTACT — WHITE TEXT IN BOTH THEMES
+===================================== */
+
+/* BOTÕES DE CONTATO */
+.contact-action-button,
+.contact-action-button * {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* CARDS DAS REDES SOCIAIS */
+.contact-social-card,
+.contact-social-card p,
+.contact-social-card span {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+.contact-social-card svg {
+  filter: brightness(0) invert(1);
+  opacity: 1 !important;
+}
+
+/* PERGUNTAS FREQUENTES */
+.contact-faq-card,
+.contact-faq-card p,
+.contact-faq-card span {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+.contact-faq-card svg path {
+  stroke: #ffffff !important;
+}
+
+/* CAMPOS DO FORMULÁRIO */
+.contact-form-field {
+  color: #ffffff !important;
+  caret-color: #ffffff !important;
+}
+
+.contact-form-field::placeholder {
+  color: rgba(255, 255, 255, 0.60) !important;
+  opacity: 1 !important;
+}
+
+/* BOTÃO ENVIAR MENSAGEM */
+.contact-form-submit,
+.contact-form-submit * {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+
+/* =====================================
+   ERMESON DEV — SIDEBAR INTERACTIONS
+===================================== */
+
+.sidebar-control {
+  background: #080808 !important;
+  color: #ffffff !important;
+  border-color: rgba(255,255,255,0.15) !important;
+
+  transform: translateY(0);
+
+  transition:
+    transform 250ms cubic-bezier(0.2,0.8,0.2,1),
+    background 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease !important;
+}
+
+/* ÍCONES SEM CORES AZUIS */
+.sidebar-icon-white,
+.sidebar-icon-white svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* GARANTE LOGOTIPOS BRANCOS */
+.sidebar-social-button svg {
+  filter: brightness(0) invert(1) !important;
+  opacity: 1 !important;
+}
+
+/* ANIMAÇÃO */
+@media (hover: hover) {
+  .sidebar-control:hover {
+    transform: translateY(-4px) scale(1.05) !important;
+    background: #191919 !important;
+    border-color: rgba(255,255,255,0.35) !important;
+
+    box-shadow:
+      0 10px 25px rgba(0,0,0,0.35),
+      inset 0 1px 0 rgba(255,255,255,0.12) !important;
+  }
+}
+
+/* CLIQUE */
+.sidebar-control:active {
+  transform: translateY(-1px) scale(0.94) !important;
+}
+
+/* FOCO */
+.sidebar-control:focus-visible {
+  outline: 2px solid rgba(255,255,255,0.5);
+  outline-offset: 3px;
+}
+
+/* MOVIMENTO REDUZIDO */
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-control {
+    transition: none !important;
+  }
+}
+
+
+
+/* =====================================
+   ERMESON DEV — SERVICES CARD SHEEN
+   Reflexo luminoso nos cards de serviços
+===================================== */
+
+.service-plan-card {
+  isolation: isolate;
+}
+
+.service-plan-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    transparent 34%,
+    transparent 72%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+  opacity: 0.5;
+  transition: opacity 300ms ease;
+}
+
+.service-plan-card::after {
+  content: '';
+  position: absolute;
+  top: -70%;
+  left: -55%;
+  z-index: 0;
+  width: 38%;
+  height: 240%;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-150%) rotate(22deg);
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.04) 24%,
+    rgba(255, 255, 255, 0.48) 50%,
+    rgba(255, 255, 255, 0.08) 76%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+}
+
+html.dark .service-plan-card::after {
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 24%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(255, 255, 255, 0.07) 76%,
+    transparent 100%
+  );
+}
+
+@keyframes service-plan-card-sheen {
+  0% {
+    opacity: 0;
+    transform: translateX(-150%) rotate(22deg);
+  }
+  14% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(470%) rotate(22deg);
+  }
+}
+
+@media (hover: hover) {
+  .service-plan-card:hover::after {
+    animation: service-plan-card-sheen 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .service-plan-card:hover::before {
+    opacity: 0.9;
+  }
+}
+
+/* Mantém todo o conteúdo do card acima do reflexo */
+.service-plan-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-plan-card::after {
+    animation: none !important;
+  }
+
+  .service-plan-card::before {
+    transition: none !important;
+  }
+}
+
+
+/* ==============================================
+   ERMESON DEV — THEME-AWARE CARD REFLECTIONS
+   Tema claro: reflexo preto | Tema escuro: reflexo branco
+============================================== */
+
+/* Reflexo diagonal — depoimentos e serviços, tema claro */
+html:not(.dark) .testimonial-card::before,
+html:not(.dark) .service-plan-card::before {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.045) 0%,
+    transparent 35%,
+    transparent 70%,
+    rgba(0, 0, 0, 0.018) 100%
+  );
+}
+
+html:not(.dark) .testimonial-card::after,
+html:not(.dark) .service-plan-card::after {
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.035) 24%,
+    rgba(0, 0, 0, 0.24) 50%,
+    rgba(0, 0, 0, 0.055) 76%,
+    transparent 100%
+  );
+  mix-blend-mode: multiply;
+}
+
+/* No tema escuro o reflexo permanece branco e luminoso */
+html.dark .testimonial-card::before,
+html.dark .service-plan-card::before {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    transparent 35%,
+    transparent 70%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+}
+
+html.dark .testimonial-card::after,
+html.dark .service-plan-card::after {
+  mix-blend-mode: screen;
+}
+
+
+/* ==============================================
+   ERMESON DEV — BOTÃO AGENDAR NO TEMA CLARO
+   Fundo preto, texto branco e reflexo animado
+============================================== */
+
+html:not(.dark) .service-plan-schedule button {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden !important;
+  background: #111113 !important;
+  border: 1px solid rgba(0, 0, 0, 0.78) !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 5px 16px rgba(0, 0, 0, 0.16) !important;
+  transform: translateY(0) scale(1);
+  transition:
+    transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease !important;
+}
+
+html:not(.dark) .service-plan-schedule button,
+html:not(.dark) .service-plan-schedule button * {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* Conteúdo sempre acima do reflexo */
+html:not(.dark) .service-plan-schedule button > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Faixa de luz que atravessa o botão */
+html:not(.dark) .service-plan-schedule button::after {
+  content: '';
+  position: absolute;
+  top: -65%;
+  left: -55%;
+  z-index: 0;
+  width: 34%;
+  height: 230%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-160%) rotate(22deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0.06) 75%,
+    transparent 100%
+  );
+}
+
+@keyframes schedule-button-sheen {
+  0% {
+    opacity: 0;
+    transform: translateX(-160%) rotate(22deg);
+  }
+  18% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translateX(520%) rotate(22deg);
+  }
+}
+
+@media (hover: hover) {
+  html:not(.dark) .service-plan-schedule button:hover {
+    transform: translateY(-4px) scale(1.008) !important;
+    background: #252528 !important;
+    border-color: rgba(0, 0, 0, 0.9) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 11px 24px rgba(0, 0, 0, 0.24) !important;
+  }
+
+  html:not(.dark) .service-plan-schedule button:hover::after {
+    animation: schedule-button-sheen 850ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+
+html:not(.dark) .service-plan-schedule button:active {
+  transform: translateY(-1px) scale(0.98) !important;
+}
+
+html:not(.dark) .service-plan-schedule button:focus-visible {
+  outline: 2px solid #111113;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.dark) .service-plan-schedule button,
+  html:not(.dark) .service-plan-schedule button::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* ==========================================================
+   ERMESON DEV — CONTATO: REFLEXO + INTERAÇÃO MAIS RÁPIDA
+   Tema claro: reflexo escuro | Tema escuro: reflexo branco
+========================================================== */
+.contact-reflect-card,
+.contact-reflect-button {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden !important;
+  transform: translateZ(0);
+}
+
+.contact-reflect-card::after,
+.contact-reflect-button::after {
+  content: '';
+  position: absolute;
+  top: -72%;
+  left: -48%;
+  z-index: 0;
+  width: 36%;
+  height: 244%;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-155%) rotate(22deg);
+  will-change: transform, opacity;
+}
+
+/* Conteúdo acima da faixa de reflexo */
+.contact-reflect-card > *,
+.contact-reflect-button > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* White mode: faixa preta, como reflexo escuro sobre a superfície */
+html:not(.dark) .contact-reflect-card::after,
+html:not(.dark) .contact-reflect-button::after {
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.035) 23%,
+    rgba(0, 0, 0, 0.30) 50%,
+    rgba(0, 0, 0, 0.07) 77%,
+    transparent 100%
+  );
+  mix-blend-mode: multiply;
+}
+
+/* Black mode: faixa branca luminosa */
+html.dark .contact-reflect-card::after,
+html.dark .contact-reflect-button::after {
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.045) 23%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0.08) 77%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+}
+
+@keyframes contact-card-reflection {
+  0% {
+    opacity: 0;
+    transform: translateX(-155%) rotate(22deg);
+  }
+  16% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translateX(520%) rotate(22deg);
+  }
+}
+
+@media (hover: hover) {
+  .contact-reflect-card:hover::after,
+  .contact-reflect-button:hover::after {
+    animation: contact-card-reflection 620ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .contact-reflect-button:hover {
+    transform: translateY(-4px) scale(1.008) !important;
+    transition:
+      transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 220ms ease,
+      border-color 220ms ease,
+      background-color 220ms ease !important;
+  }
+}
+
+.contact-reflect-button:active {
+  transform: translateY(-1px) scale(0.98) !important;
+}
+
+.contact-reflect-button:focus-visible,
+.contact-reflect-card:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-reflect-card,
+  .contact-reflect-button,
+  .contact-reflect-card::after,
+  .contact-reflect-button::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================================
+   CONTACT — REFLEXOS ESPECÍFICOS PARA REDES SOCIAIS E FAQ
+   Cards sociais e FAQ são pretos nos dois temas: reflexo branco.
+========================================================== */
+
+/* Os cards sociais são pretos nos dois temas: o reflexo deve ser branco. */
+html:not(.dark) .contact-social-card::after {
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 22%,
+    rgba(255, 255, 255, 0.58) 50%,
+    rgba(255, 255, 255, 0.12) 78%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+}
+
+/* O FAQ tem fundo preto também no tema claro: o reflexo deve ser branco. */
+html:not(.dark) .contact-faq-card::after {
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.12) 22%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(255, 255, 255, 0.20) 78%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+}
+
+/* No tema escuro, o reflexo dos FAQs continua branco. */
+html.dark .contact-faq-card::after {
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.045) 22%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0.08) 78%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+}
+
+
+/* ==========================================================
+   ERMESON DEV — REFLEXO NOS BOTÕES DAS SIDEBARS
+   Os botões são pretos nos dois temas: reflexo branco em ambos.
+========================================================== */
+.sidebar-reflect {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Camada recortada dentro do botão: não corta tooltips externos. */
+.sidebar-reflection {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.sidebar-reflection::before {
+  content: '';
+  position: absolute;
+  top: -45%;
+  bottom: -45%;
+  left: -70%;
+  width: 40%;
+  opacity: 0;
+  transform: translateX(0) skewX(-22deg);
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 22%,
+    rgba(255, 255, 255, 0.58) 50%,
+    rgba(255, 255, 255, 0.12) 78%,
+    transparent 100%
+  );
+  will-change: transform, opacity;
+}
+
+@keyframes sidebar-white-reflection {
+  0% {
+    opacity: 0;
+    transform: translateX(0) skewX(-22deg);
+  }
+  14% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(500%) skewX(-22deg);
+  }
+}
+
+@media (hover: hover) {
+  .sidebar-reflect:hover .sidebar-reflection::before {
+    animation: sidebar-white-reflection 650ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+
+.sidebar-reflect:focus-visible .sidebar-reflection::before {
+  animation: sidebar-white-reflection 650ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-reflection::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =====================================
+   ERMESON DEV — CENTRALIZAÇÃO DE TEXTO MOBILE
+   Mantém os alinhamentos originais em tablet/desktop.
+===================================== */
+@media (max-width: 639px) {
+  main :is(h1, h2, h3, h4, h5, h6, p, small, blockquote, figcaption) {
+    text-align: center !important;
+  }
+
+  .site-footer-copyright {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .site-footer-copyright small {
+    display: block;
+    width: 100%;
+    text-align: center !important;
+  }
+}
+
+
+/* ==============================================
+   ERMESON DEV: BOTAO DE CURRICULO COM REFLEXO
+   Superficie preta nos dois temas e texto branco.
+============================================== */
+.portfolio-resume-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #171719;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 5px 18px rgba(0, 0, 0, 0.16);
+  transform: translateZ(0);
+}
+
+html:not(.dark) .portfolio-resume-button {
+  background: #111113;
+  border-color: rgba(0, 0, 0, 0.82);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 5px 16px rgba(0, 0, 0, 0.17);
+}
+
+.portfolio-resume-button::after {
+  content: '';
+  position: absolute;
+  top: -70%;
+  left: -55%;
+  z-index: 0;
+  width: 35%;
+  height: 240%;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-165%) rotate(22deg);
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 22%,
+    rgba(255, 255, 255, 0.48) 50%,
+    rgba(255, 255, 255, 0.09) 78%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+.portfolio-resume-button > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes portfolio-resume-sheen {
+  0% {
+    opacity: 0;
+    transform: translateX(-165%) rotate(22deg);
+  }
+  16% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translateX(520%) rotate(22deg);
+  }
+}
+
+@media (hover: hover) {
+  .portfolio-resume-button:hover {
+    transform: translateY(-3px) scale(1.015);
+    border-color: rgba(255, 255, 255, 0.3);
+    background: #242427;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 12px 26px rgba(0, 0, 0, 0.24);
+  }
+
+  .portfolio-resume-button:hover::after {
+    animation: portfolio-resume-sheen 760ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+
+.portfolio-resume-button:focus-visible::after,
+.portfolio-resume-button:active::after {
+  animation: portfolio-resume-sheen 760ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.portfolio-resume-button:active {
+  transform: translateY(-1px) scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-resume-button,
+  .portfolio-resume-button::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================
+   ERMESON DEV | REFLEXO DOS BOTÕES DE PROJETOS
+========================================== */
+
+.project-showcase-link,
+.portfolio-action-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden !important;
+}
+
+/* Faixa luminosa */
+.project-showcase-link::before,
+.portfolio-action-button::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: -80%;
+  left: -55%;
+  width: 35%;
+  height: 260%;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(255, 255, 255, 0.38) 50%,
+    rgba(255, 255, 255, 0.05) 75%,
+    transparent 100%
+  );
+
+  transform: translateX(-220%) rotate(22deg);
+
+  transition:
+    transform 850ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Mantém os textos e ícones acima do reflexo */
+.project-showcase-link > *,
+.portfolio-action-button > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Reflexo ao passar o mouse */
+@media (hover: hover) {
+  .project-showcase-link:hover::before,
+  .portfolio-action-button:hover::before {
+    transform: translateX(550%) rotate(22deg);
+  }
+}
+
+/* Reflexo ao tocar no celular */
+.project-showcase-link:active::before,
+.portfolio-action-button:active::before {
+  transform: translateX(550%) rotate(22deg);
+}
+
+/* Acessibilidade */
+.project-showcase-link:focus-visible,
+.portfolio-action-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Respeita redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+  .project-showcase-link::before,
+  .portfolio-action-button::before {
+    transition: none;
+  }
+}
+
+
+/* ==========================================
+   SERVICE BUTTON | THEME ADAPTIVE REFLECTION
+========================================== */
+
+/* MODO CLARO: BOTÃO PRETO */
+.service-plan-email-link {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: #111111 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease,
+    border-color 300ms ease !important;
+}
+
+.service-plan-email-link > * {
+  position: relative;
+  z-index: 2;
+}
+
+.service-plan-email-link svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* REFLEXO BRANCO */
+.service-plan-email-link::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -100%;
+  left: -55%;
+  width: 35%;
+  height: 300%;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+
+  transform: translateX(-220%) rotate(22deg);
+  transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* MODO ESCURO: BOTÃO BRANCO */
+html.dark .service-plan-email-link {
+  background: #ffffff !important;
+  color: #111111 !important;
+  border-color: rgba(0, 0, 0, 0.14) !important;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+html.dark .service-plan-email-link,
+html.dark .service-plan-email-link span {
+  color: #111111 !important;
+}
+
+html.dark .service-plan-email-link svg {
+  color: #111111 !important;
+  stroke: #111111 !important;
+}
+
+/* REFLEXO PRETO */
+html.dark .service-plan-email-link::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 0, 0, 0.06),
+    rgba(0, 0, 0, 0.42),
+    rgba(0, 0, 0, 0.06),
+    transparent
+  );
+}
+
+/* ANIMAÇÃO */
+@media (hover: hover) {
+  .service-plan-email-link:hover {
+    transform: translateY(-3px);
+  }
+
+  .service-plan-email-link:hover::before {
+    transform: translateX(520%) rotate(22deg);
+  }
+}
+
+/* INTERAÇÃO MOBILE */
+.service-plan-email-link:active {
+  transform: scale(0.985);
+}
+
+.service-plan-email-link:active::before {
+  transform: translateX(520%) rotate(22deg);
+}
+
+/* ACESSIBILIDADE */
+@media (prefers-reduced-motion: reduce) {
+  .service-plan-email-link,
+  .service-plan-email-link::before {
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================
+   HERO EMAIL BUTTON | LUMINOUS REFLECTION
+========================================== */
+
+.portfolio-action-button-group button.hero-email-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden !important;
+}
+
+/* Reflexo branco automático */
+.portfolio-action-button-group button.hero-email-button::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+
+  top: -80%;
+  left: -50%;
+  width: 32%;
+  height: 260%;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 20%,
+    rgba(255, 255, 255, 0.22) 40%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0.22) 60%,
+    rgba(255, 255, 255, 0.06) 80%,
+    transparent 100%
+  );
+
+  transform: translateX(-220%) rotate(22deg);
+
+  animation: hero-email-reflection 5s ease-in-out infinite;
+}
+
+/* Passagem de luz */
+@keyframes hero-email-reflection {
+  0%, 72% {
+    transform: translateX(-220%) rotate(22deg);
+  }
+
+  100% {
+    transform: translateX(520%) rotate(22deg);
+  }
+}
+
+/* Interação desktop */
+@media (hover: hover) {
+  .portfolio-action-button-group button.hero-email-button:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.07);
+  }
+}
+
+/* Interação mobile */
+.portfolio-action-button-group button.hero-email-button:active {
+  transform: scale(0.98);
+}
+
+/* Acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-action-button-group button.hero-email-button::after {
+    animation: none;
+  }
+}
+
