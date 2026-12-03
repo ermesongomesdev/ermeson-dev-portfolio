@@ -3,21 +3,21 @@
   "description": "Portfólio de Ermeson Dev, com projetos, tecnologias e experiência.",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://dark-portfolio-site.vercel.app",
+  "homepage": "https://portfolio-ermeson-dev.netlify.app/",
   "license": "MIT",
   "author": {
     "name": "Ermeson Dev",
-    "url": "https://github.com/psparwez"
+    "url": "https://github.com/ermesongomesdev"
   },
   "contributors": [
     {
       "name": "Ermeson Dev",
-      "url": "https://github.com/psparwez"
+      "url": "https://github.com/ermesongomesdev"
     }
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/psparwez/portfolio.git"
+    "url": "git+https://github.com/ermesongomesdev/ermeson-dev-portfolio.git"
   },
   "scripts": {
     "dev": "next dev",
