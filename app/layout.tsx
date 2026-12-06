@@ -1,4 +1,3 @@
-
 import '@/styles/globals.css';
 import '@/styles/portfolio-loader.css';
 
@@ -28,6 +27,9 @@ export const metadata: Metadata = {
   publisher: siteConfig.publisher,
 
   keywords: siteConfig.keywords,
+  verification: {
+    google: 'sy_8p-OK4aR1bTMzKnssl6_q0rJhPJoDm_qcdtZZeHQ',
+  },
 
   robots: {
     index: true,
@@ -81,9 +83,7 @@ export default function RootLayout({
         />
 
         <Providers>
-          <RootLayoutInternel>
-            {children}
-          </RootLayoutInternel>
+          <RootLayoutInternel>{children}</RootLayoutInternel>
 
           <PortfolioLoader />
         </Providers>
