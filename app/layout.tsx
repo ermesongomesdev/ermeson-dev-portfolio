@@ -13,6 +13,7 @@ import { fonts } from '@/lib/fonts';
 import { cn } from '@/lib/utils';
 import Providers from '@/components/providers';
 import { siteConfig } from '@/lib/seo';
+import PersonStructuredData from '@/components/person-structured-data';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -110,6 +111,7 @@ export default function RootLayout({
 
         <SpeedInsights />
         <Analytics />
+        <PersonStructuredData />
       </body>
     </html>
   );

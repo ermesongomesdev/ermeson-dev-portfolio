@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from '@/config/site-config';
+import { SITE_CONFIG, SOCIAL_LINKS } from '@/config/site-config';
 import type { Metadata } from 'next';
 
 export const siteConfig = {
@@ -12,7 +12,7 @@ export const siteConfig = {
   authors: [
     {
       name: 'Ermeson Dev',
-      url: 'https://github.com/',
+      url: 'https://github.com/ermesongomesdev',
     },
   ],
 
@@ -26,7 +26,7 @@ export const siteConfig = {
     'Desenvolvedor Front-end freelancer',
     'Desenvolvimento web',
 
-    // ──────────────── 🧑‍💻 Portfolio ────────────────
+    // Portfolio
     'Site de portfólio',
     'Portfólio pessoal',
     'Portfólio de desenvolvedor',
@@ -37,6 +37,32 @@ export const siteConfig = {
     'Portfólio React',
     'Portfólio profissional',
     'Portfólio de engenharia de software',
+  ],
+};
+
+/**
+ * Dados estruturados da pessoa associada ao portfólio.
+ * Os campos são derivados do SITE_CONFIG e dos perfis sociais já publicados.
+ */
+export const personStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': new URL('#person', siteConfig.url).toString(),
+  name: SITE_CONFIG.profile.displayName,
+  alternateName: SITE_CONFIG.profile.username,
+  jobTitle: SITE_CONFIG.profile.jobTitle,
+  description: SITE_CONFIG.profile.description,
+  url: siteConfig.url,
+  image: new URL(SITE_CONFIG.profile.avatar, siteConfig.url).toString(),
+  sameAs: [
+    ...new Set(
+      SOCIAL_LINKS.map(({ link }) => {
+        const profileUrl = new URL(link);
+        profileUrl.search = '';
+        profileUrl.hash = '';
+        return profileUrl.toString();
+      }),
+    ),
   ],
 };
 
