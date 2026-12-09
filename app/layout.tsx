@@ -8,6 +8,7 @@ import Script from 'next/script';
 
 import RootLayoutInternel from '@/components/layouts/root-layout';
 import PortfolioLoader from '@/components/portfolio-loader';
+import CookieConsent from '@/components/cookie-consent';
 import { fonts } from '@/lib/fonts';
 import { cn } from '@/lib/utils';
 import Providers from '@/components/providers';
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
   publisher: siteConfig.publisher,
 
   keywords: siteConfig.keywords,
+
   verification: {
     google: 'sy_8p-OK4aR1bTMzKnssl6_q0rJhPJoDm_qcdtZZeHQ',
   },
@@ -84,8 +86,8 @@ export default function RootLayout({
 
         <Providers>
           <RootLayoutInternel>{children}</RootLayoutInternel>
-
           <PortfolioLoader />
+          <CookieConsent />
         </Providers>
 
         <SpeedInsights />
