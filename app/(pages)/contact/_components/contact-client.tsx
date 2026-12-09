@@ -1,9 +1,9 @@
-
 'use client';
 
 import { Calendar1, Mail } from 'lucide-react';
 import { getCalApi } from '@calcom/embed-react';
 import { motion } from 'motion/react';
+import Link from 'next/link';
 
 import SectionHeading from '@/components/section-heading';
 import { ICONS } from '@/components/icons';
@@ -67,7 +67,6 @@ export default function ContactSection() {
         }
       >
         <div className='relative flex h-min w-full flex-none flex-wrap items-start justify-start gap-3 p-0 sm:gap-4'>
-
           {/* BOTÃO ENVIAR E-MAIL */}
           <motion.div
             className='w-full min-[420px]:w-auto'
@@ -123,11 +122,23 @@ export default function ContactSection() {
               onClick={openCalBooking}
             />
           </motion.div>
-
         </div>
       </SectionHeading>
 
       <ContactForm />
+
+      <p className='mx-auto -mt-6 max-w-2xl text-center text-sm leading-6 text-light-gray-2 opacity-80'>
+        As informações enviadas neste formulário serão utilizadas para responder à sua mensagem
+        e tratar da sua solicitação. Para saber mais sobre o uso e a proteção dos seus dados,
+        consulte nossa{' '}
+        <Link
+          href='/politica-de-privacidade'
+          className='underline underline-offset-4 transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4'
+        >
+          Política de Privacidade
+        </Link>
+        .
+      </p>
     </div>
   );
 }

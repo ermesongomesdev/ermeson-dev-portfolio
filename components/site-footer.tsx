@@ -43,6 +43,13 @@ const CopyrightText = () => {
             Política de Privacidade
           </Link>
 
+          <Link
+            href='/termos-de-servico'
+            className='text-light-gray-2 underline-offset-4 transition-opacity hover:opacity-80 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4'
+          >
+            Termos de Serviço
+          </Link>
+
           <CookiePreferencesTrigger />
         </nav>
       </div>

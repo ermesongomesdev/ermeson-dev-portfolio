@@ -20,6 +20,27 @@ type ContactData = {
   message: string;
 };
 
+const trackSuccessfulLead = () => {
+  try {
+    const consent = window.localStorage.getItem('ermeson-cookie-consent-v1');
+    const analyticsWindow = window as Window & {
+      gtag?: (...args: unknown[]) => void;
+    };
+
+    // Só registra o evento quando o visitante autorizou o Google Analytics.
+    if (consent !== 'accepted' || typeof analyticsWindow.gtag !== 'function') {
+      return;
+    }
+
+    // Não envia nome, e-mail, telefone ou mensagem ao Analytics.
+    analyticsWindow.gtag('event', 'generate_lead', {
+      method: 'contact_form',
+    });
+  } catch {
+    // Falhas de medição não devem impedir o envio do formulário.
+  }
+};
+
 const INITIAL_DATA: ContactData = {
   name: '',
   email: '',
@@ -126,6 +147,7 @@ export default function Form() {
         throw new Error(details || `EmailJS respondeu com status ${response.status}.`);
       }
 
+      trackSuccessfulLead();
       setData(INITIAL_DATA);
       setLoader(false);
       setErrorOnSubmit(false);
