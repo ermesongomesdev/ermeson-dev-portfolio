@@ -11,7 +11,7 @@ type ConsentChoice = 'accepted' | 'rejected';
 
 declare global {
   interface Window {
-    dataLayer: unknown[][];
+    dataLayer: IArguments[];
     gtag?: (...args: unknown[]) => void;
     __ermesonGaConfigured?: boolean;
   }
@@ -19,10 +19,11 @@ declare global {
 
 function prepareGoogleTag() {
   window.dataLayer = window.dataLayer || [];
+
   window.gtag =
     window.gtag ||
-    function (...args: unknown[]) {
-      window.dataLayer.push(args);
+    function () {
+      window.dataLayer.push(arguments);
     };
 }
 
@@ -57,16 +58,9 @@ export default function CookieConsent() {
   const lastPageView = useRef<string>('');
 
   useEffect(() => {
+    // O consentimento padrão já foi definido pelo Script beforeInteractive
+    // no app/layout.tsx, antes da hidratação e de qualquer medição.
     prepareGoogleTag();
-
-    window.gtag?.('consent', 'default', {
-      analytics_storage: 'denied',
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-      functionality_storage: 'granted',
-      security_storage: 'granted',
-    });
 
     const storedChoice = window.localStorage.getItem(CONSENT_STORAGE_KEY);
 
@@ -146,6 +140,11 @@ export default function CookieConsent() {
     };
 
     if (existingScript) {
+      if (window.__ermesonGaConfigured) {
+        setGaReady(true);
+        return;
+      }
+
       existingScript.addEventListener('load', onLoad, { once: true });
       existingScript.addEventListener('error', onError, { once: true });
 
@@ -242,7 +241,8 @@ export default function CookieConsent() {
               <span className='flex flex-col gap-1'>
                 <span className='font-semibold'>Google Analytics (opcional)</span>
                 <span className='text-sm leading-5 opacity-80'>
-                  Permite medir visitas e interações para melhorar o portfólio. Se desativado, a tag do Google Analytics não coleta dados.
+                  Permite medir visitas e interações para melhorar o portfólio. Se desativado,
+                  a tag do Google Analytics não será carregada para essa medição.
                 </span>
               </span>
             </label>
@@ -295,7 +295,8 @@ export default function CookieConsent() {
         </div>
 
         <p className='text-xs leading-5 opacity-70'>
-          Sua escolha fica salva neste navegador. Você pode alterá-la a qualquer momento em “Preferências de cookies”, no rodapé.
+          Sua escolha fica salva neste navegador. Você pode alterá-la a qualquer momento em
+          “Preferências de cookies”, no rodapé.
         </p>
       </div>
     </section>
